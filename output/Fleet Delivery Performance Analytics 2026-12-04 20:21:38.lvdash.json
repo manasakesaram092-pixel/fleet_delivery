@@ -1,0 +1,2957 @@
+{
+  "datasets": [
+    {
+      "name": "99c2316f",
+      "displayName": "bronze_deliveries",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.bronze_deliveries"
+      }
+    },
+    {
+      "name": "d9ebf92e",
+      "displayName": "bronze_drivers",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.bronze_drivers"
+      }
+    },
+    {
+      "name": "3c767804",
+      "displayName": "bronze_routes",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.bronze_routes"
+      }
+    },
+    {
+      "name": "568ca431",
+      "displayName": "bronze_vehicles",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.bronze_vehicles"
+      }
+    },
+    {
+      "name": "f97d47a8",
+      "displayName": "gold_driver_performance",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.gold_driver_performance",
+        "dimensions": [
+          {
+            "name": "driver_id",
+            "expr": "driver_id"
+          },
+          {
+            "name": "driver_name",
+            "expr": "driver_name"
+          },
+          {
+            "name": "hub_id",
+            "expr": "hub_id"
+          },
+          {
+            "name": "hub_name",
+            "expr": "hub_name"
+          },
+          {
+            "name": "experience_years",
+            "expr": "experience_years"
+          }
+        ],
+        "measures": [
+          {
+            "name": "total_deliveries",
+            "expr": "SUM(total_deliveries)"
+          },
+          {
+            "name": "delivered_deliveries",
+            "expr": "SUM(delivered_deliveries)"
+          },
+          {
+            "name": "on_time_deliveries",
+            "expr": "SUM(on_time_deliveries)"
+          },
+          {
+            "name": "late_deliveries",
+            "expr": "SUM(late_deliveries)"
+          },
+          {
+            "name": "failed_deliveries",
+            "expr": "SUM(failed_deliveries)"
+          },
+          {
+            "name": "total_delay_minutes",
+            "expr": "SUM(total_delay_minutes)"
+          },
+          {
+            "name": "total_distance_km",
+            "expr": "SUM(total_distance_km)"
+          },
+          {
+            "name": "on_time_percentage",
+            "expr": "SUM(on_time_deliveries) * 1.0 / NULLIF(SUM(delivered_deliveries), 0)",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "avg_delay_minutes",
+            "expr": "SUM(total_delay_minutes) / NULLIF(SUM(late_deliveries), 0)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "d1723ac3",
+      "displayName": "gold_delivery_performance",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.gold_delivery_performance",
+        "dimensions": [
+          {
+            "name": "dispatch_date",
+            "expr": "dispatch_date"
+          },
+          {
+            "name": "origin_hub_id",
+            "expr": "origin_hub_id"
+          },
+          {
+            "name": "origin_hub_name",
+            "expr": "origin_hub_name"
+          },
+          {
+            "name": "route_type",
+            "expr": "route_type"
+          }
+        ],
+        "measures": [
+          {
+            "name": "total_deliveries",
+            "expr": "SUM(total_deliveries)"
+          },
+          {
+            "name": "delivered_deliveries",
+            "expr": "SUM(delivered_deliveries)"
+          },
+          {
+            "name": "on_time_deliveries",
+            "expr": "SUM(on_time_deliveries)"
+          },
+          {
+            "name": "late_deliveries",
+            "expr": "SUM(late_deliveries)"
+          },
+          {
+            "name": "failed_deliveries",
+            "expr": "SUM(failed_deliveries)"
+          },
+          {
+            "name": "in_transit_deliveries",
+            "expr": "SUM(in_transit_deliveries)"
+          },
+          {
+            "name": "total_delay_minutes",
+            "expr": "SUM(total_delay_minutes)"
+          },
+          {
+            "name": "delayed_by_traffic",
+            "expr": "SUM(delayed_by_traffic)"
+          },
+          {
+            "name": "delayed_by_weather",
+            "expr": "SUM(delayed_by_weather)"
+          },
+          {
+            "name": "delayed_by_breakdown",
+            "expr": "SUM(delayed_by_breakdown)"
+          },
+          {
+            "name": "delayed_by_customer",
+            "expr": "SUM(delayed_by_customer)"
+          },
+          {
+            "name": "delayed_by_address",
+            "expr": "SUM(delayed_by_address)"
+          },
+          {
+            "name": "on_time_percentage",
+            "expr": "SUM(on_time_deliveries) * 1.0 / NULLIF(SUM(delivered_deliveries), 0)",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "avg_delay_minutes",
+            "expr": "SUM(total_delay_minutes) / NULLIF(SUM(late_deliveries), 0)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "d5e442cc",
+      "displayName": "gold_vehicle_performance",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.gold_vehicle_performance",
+        "dimensions": [
+          {
+            "name": "vehicle_id",
+            "expr": "vehicle_id"
+          },
+          {
+            "name": "registration_number",
+            "expr": "registration_number"
+          },
+          {
+            "name": "vehicle_type",
+            "expr": "vehicle_type"
+          },
+          {
+            "name": "hub_id",
+            "expr": "hub_id"
+          },
+          {
+            "name": "hub_name",
+            "expr": "hub_name"
+          },
+          {
+            "name": "capacity_kg",
+            "expr": "capacity_kg"
+          }
+        ],
+        "measures": [
+          {
+            "name": "total_vehicles",
+            "expr": "COUNT(DISTINCT vehicle_id)"
+          },
+          {
+            "name": "total_deliveries",
+            "expr": "SUM(total_deliveries)"
+          },
+          {
+            "name": "delivered_deliveries",
+            "expr": "SUM(delivered_deliveries)"
+          },
+          {
+            "name": "on_time_deliveries",
+            "expr": "SUM(on_time_deliveries)"
+          },
+          {
+            "name": "late_deliveries",
+            "expr": "SUM(late_deliveries)"
+          },
+          {
+            "name": "failed_deliveries",
+            "expr": "SUM(failed_deliveries)"
+          },
+          {
+            "name": "breakdown_delays",
+            "expr": "SUM(breakdown_delays)"
+          },
+          {
+            "name": "total_delay_minutes",
+            "expr": "SUM(total_delay_minutes)"
+          },
+          {
+            "name": "total_weight_kg",
+            "expr": "SUM(total_weight_kg)"
+          },
+          {
+            "name": "avg_load_utilization_percentage",
+            "expr": "AVG(avg_load_utilization_percentage) / 100.0",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "on_time_percentage",
+            "expr": "SUM(on_time_deliveries) * 1.0 / NULLIF(SUM(delivered_deliveries), 0)",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "avg_delay_minutes",
+            "expr": "SUM(total_delay_minutes) / NULLIF(SUM(late_deliveries), 0)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "c1b252ed",
+      "displayName": "gold_route_performance",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.gold_route_performance",
+        "dimensions": [
+          {
+            "name": "route_id",
+            "expr": "route_id"
+          },
+          {
+            "name": "origin_hub_id",
+            "expr": "origin_hub_id"
+          },
+          {
+            "name": "origin_hub_name",
+            "expr": "origin_hub_name"
+          },
+          {
+            "name": "destination_city",
+            "expr": "destination_city"
+          },
+          {
+            "name": "route_type",
+            "expr": "route_type"
+          },
+          {
+            "name": "distance_km",
+            "expr": "distance_km"
+          }
+        ],
+        "measures": [
+          {
+            "name": "total_deliveries",
+            "expr": "SUM(total_deliveries)"
+          },
+          {
+            "name": "delivered_deliveries",
+            "expr": "SUM(delivered_deliveries)"
+          },
+          {
+            "name": "on_time_deliveries",
+            "expr": "SUM(on_time_deliveries)"
+          },
+          {
+            "name": "late_deliveries",
+            "expr": "SUM(late_deliveries)"
+          },
+          {
+            "name": "failed_deliveries",
+            "expr": "SUM(failed_deliveries)"
+          },
+          {
+            "name": "total_delay_minutes",
+            "expr": "SUM(total_delay_minutes)"
+          },
+          {
+            "name": "total_transit_minutes",
+            "expr": "SUM(total_transit_minutes)"
+          },
+          {
+            "name": "on_time_percentage",
+            "expr": "SUM(on_time_deliveries) * 1.0 / NULLIF(SUM(delivered_deliveries), 0)",
+            "format": {
+              "type": "percentage",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 2.0
+              }
+            }
+          },
+          {
+            "name": "avg_delay_minutes",
+            "expr": "SUM(total_delay_minutes) / NULLIF(SUM(late_deliveries), 0)",
+            "format": {
+              "type": "number",
+              "decimalPlaces": {
+                "type": "exact",
+                "places": 1.0
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "c16775fc",
+      "displayName": "silver_deliveries",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_deliveries"
+      }
+    },
+    {
+      "name": "a54a7d8e",
+      "displayName": "silver_deliveries_rejected",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_deliveries_rejected"
+      }
+    },
+    {
+      "name": "35c99242",
+      "displayName": "silver_deliveries_validated",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_deliveries_validated"
+      }
+    },
+    {
+      "name": "bcb63d90",
+      "displayName": "silver_drivers",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_drivers"
+      }
+    },
+    {
+      "name": "5dd4adf4",
+      "displayName": "silver_drivers_rejected",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_drivers_rejected"
+      }
+    },
+    {
+      "name": "aab4ab79",
+      "displayName": "silver_drivers_validated",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_drivers_validated"
+      }
+    },
+    {
+      "name": "e24701ac",
+      "displayName": "silver_routes",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_routes"
+      }
+    },
+    {
+      "name": "c1910e01",
+      "displayName": "silver_routes_rejected",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_routes_rejected"
+      }
+    },
+    {
+      "name": "b438db6e",
+      "displayName": "silver_routes_validated",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_routes_validated"
+      }
+    },
+    {
+      "name": "2b84107d",
+      "displayName": "silver_vehicles",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_vehicles"
+      }
+    },
+    {
+      "name": "ce7b73b0",
+      "displayName": "silver_vehicles_rejected",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_vehicles_rejected"
+      }
+    },
+    {
+      "name": "c3b23b59",
+      "displayName": "silver_vehicles_validated",
+      "config": {
+        "version": "1.1",
+        "source": "fleet_delivery.default.silver_vehicles_validated",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "delivery_breakdown",
+      "displayName": "Delivery Status & Delay Breakdown",
+      "config": {
+        "version": "1.1",
+        "source": "SELECT dispatch_date, origin_hub_name, route_type, 'Status' AS breakdown_type, 'Delivered' AS breakdown_category, delivered_deliveries AS delivery_count FROM fleet_delivery.default.gold_delivery_performance\nUNION ALL SELECT dispatch_date, origin_hub_name, route_type, 'Status', 'Late', late_deliveries FROM fleet_delivery.default.gold_delivery_performance\nUNION ALL SELECT dispatch_date, origin_hub_name, route_type, 'Status', 'Failed', failed_deliveries FROM fleet_delivery.default.gold_delivery_performance\nUNION ALL SELECT dispatch_date, origin_hub_name, route_type, 'Status', 'In Transit', in_transit_deliveries FROM fleet_delivery.default.gold_delivery_performance\nUNION ALL SELECT dispatch_date, origin_hub_name, route_type, 'Timing', 'On Time', on_time_deliveries FROM fleet_delivery.default.gold_delivery_performance\nUNION ALL SELECT dispatch_date, origin_hub_name, route_type, 'Timing', 'Late', late_deliveries FROM fleet_delivery.default.gold_delivery_performance\nUNION ALL SELECT dispatch_date, origin_hub_name, route_type, 'Reason', 'Traffic', delayed_by_traffic FROM fleet_delivery.default.gold_delivery_performance\nUNION ALL SELECT dispatch_date, origin_hub_name, route_type, 'Reason', 'Weather', delayed_by_weather FROM fleet_delivery.default.gold_delivery_performance\nUNION ALL SELECT dispatch_date, origin_hub_name, route_type, 'Reason', 'Vehicle Breakdown', delayed_by_breakdown FROM fleet_delivery.default.gold_delivery_performance\nUNION ALL SELECT dispatch_date, origin_hub_name, route_type, 'Reason', 'Customer', delayed_by_customer FROM fleet_delivery.default.gold_delivery_performance\nUNION ALL SELECT dispatch_date, origin_hub_name, route_type, 'Reason', 'Address', delayed_by_address FROM fleet_delivery.default.gold_delivery_performance\n",
+        "dimensions": [
+          {
+            "name": "dispatch_date",
+            "expr": "dispatch_date"
+          },
+          {
+            "name": "origin_hub_name",
+            "expr": "origin_hub_name"
+          },
+          {
+            "name": "route_type",
+            "expr": "route_type"
+          },
+          {
+            "name": "breakdown_type",
+            "expr": "breakdown_type"
+          },
+          {
+            "name": "breakdown_category",
+            "expr": "breakdown_category"
+          }
+        ],
+        "measures": [
+          {
+            "name": "delivery_count",
+            "expr": "SUM(delivery_count)"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "bde2a404",
+      "displayName": "Delivery Overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "kpi_total_deliveries",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Deliveries"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_deliveries)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_delivered_deliveries",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "measure(delivered_deliveries)",
+                      "expression": "MEASURE(`delivered_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Delivered Deliveries"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(delivered_deliveries)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_late_deliveries",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "measure(late_deliveries)",
+                      "expression": "MEASURE(`late_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Late Deliveries"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(late_deliveries)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_failed_deliveries",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "measure(failed_deliveries)",
+                      "expression": "MEASURE(`failed_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Failed Deliveries"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(failed_deliveries)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_on_time_pct",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "measure(on_time_percentage)",
+                      "expression": "MEASURE(`on_time_percentage`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "On-Time Delivery %"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(on_time_percentage)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_avg_delay",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "measure(avg_delay_minutes)",
+                      "expression": "MEASURE(`avg_delay_minutes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Delay per Late Delivery (min)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(avg_delay_minutes)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 10,
+            "y": 0,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "line_daily_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "dispatch_date",
+                      "expression": "`dispatch_date`"
+                    },
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Daily Delivery Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "dispatch_date",
+                  "displayName": "dispatch_date",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(total_deliveries)",
+                  "displayName": "total_deliveries",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 8,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "pie_on_time_vs_late",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_breakdown",
+                  "fields": [
+                    {
+                      "name": "measure(delivery_count)",
+                      "expression": "MEASURE(`delivery_count`)"
+                    },
+                    {
+                      "name": "breakdown_category",
+                      "expression": "`breakdown_category`"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`breakdown_type` IN ('Timing')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "On-Time vs Late Deliveries"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "measure(delivery_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "breakdown_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 3,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_status_distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_breakdown",
+                  "fields": [
+                    {
+                      "name": "breakdown_category",
+                      "expression": "`breakdown_category`"
+                    },
+                    {
+                      "name": "measure(delivery_count)",
+                      "expression": "MEASURE(`delivery_count`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`breakdown_type` IN ('Status')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Delivery Status Distribution"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "breakdown_category",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(delivery_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "breakdown_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_delay_reasons",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "delivery_breakdown",
+                  "fields": [
+                    {
+                      "name": "breakdown_category",
+                      "expression": "`breakdown_category`"
+                    },
+                    {
+                      "name": "measure(delivery_count)",
+                      "expression": "MEASURE(`delivery_count`)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`breakdown_type` IN ('Reason')"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Delivery Delay Reasons"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#C89930"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "measure(delivery_count)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "breakdown_category",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "breakdown_category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_hub_performance",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "origin_hub_name",
+                      "expression": "`origin_hub_name`"
+                    },
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Delivery Performance by Origin Hub"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#2272B4"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "origin_hub_name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(total_deliveries)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "text_insights",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "### Management Insights — Delivery Overview\n",
+                    "\n",
+                    "- **On-time performance (74.84%) is the top improvement lever**: of 4,154 completed deliveries, 1,045 ran late and 105 failed; only 32 remained in transit.\n",
+                    "- **Mumbai and Delhi drive volume**: Mumbai dispatched 1,477 deliveries (34.4%) and Delhi 1,370 (31.9%); Bengaluru 1,056 (24.6%). 388 deliveries (9.0%) have an unmapped origin hub — a data-quality gap worth closing.\n",
+                    "- **Traffic is the dominant delay cause**: 428 of 1,045 late deliveries (41%), followed by vehicle breakdowns (207, 20%) and weather (164, 16%). Together traffic and breakdowns explain 61% of lateness — addressable through departure timing, route planning and preventive maintenance.\n",
+                    "- **Average delay is ~231 minutes per late delivery**, so each prevented lateness saves nearly 4 hours of delivery time."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 12,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "route_driver_performance",
+      "displayName": "Route & Driver Performance",
+      "layout": [
+        {
+          "widget": {
+            "name": "table_driver_details",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f97d47a8",
+                  "fields": [
+                    {
+                      "name": "driver_name",
+                      "expression": "`driver_name`"
+                    },
+                    {
+                      "name": "hub_name",
+                      "expression": "`hub_name`"
+                    },
+                    {
+                      "name": "experience_years",
+                      "expression": "`experience_years`"
+                    },
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    },
+                    {
+                      "name": "measure(delivered_deliveries)",
+                      "expression": "MEASURE(`delivered_deliveries`)"
+                    },
+                    {
+                      "name": "measure(on_time_deliveries)",
+                      "expression": "MEASURE(`on_time_deliveries`)"
+                    },
+                    {
+                      "name": "measure(late_deliveries)",
+                      "expression": "MEASURE(`late_deliveries`)"
+                    },
+                    {
+                      "name": "measure(failed_deliveries)",
+                      "expression": "MEASURE(`failed_deliveries`)"
+                    },
+                    {
+                      "name": "measure(on_time_percentage)",
+                      "expression": "MEASURE(`on_time_percentage`)"
+                    },
+                    {
+                      "name": "measure(avg_delay_minutes)",
+                      "expression": "MEASURE(`avg_delay_minutes`)"
+                    },
+                    {
+                      "name": "measure(total_distance_km)",
+                      "expression": "MEASURE(`total_distance_km`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Driver Performance Details"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "driver_name"
+                  },
+                  {
+                    "fieldName": "hub_name"
+                  },
+                  {
+                    "fieldName": "experience_years"
+                  },
+                  {
+                    "fieldName": "measure(total_deliveries)"
+                  },
+                  {
+                    "fieldName": "measure(delivered_deliveries)"
+                  },
+                  {
+                    "fieldName": "measure(on_time_deliveries)"
+                  },
+                  {
+                    "fieldName": "measure(late_deliveries)"
+                  },
+                  {
+                    "fieldName": "measure(failed_deliveries)"
+                  },
+                  {
+                    "fieldName": "measure(on_time_percentage)"
+                  },
+                  {
+                    "fieldName": "measure(avg_delay_minutes)"
+                  },
+                  {
+                    "fieldName": "measure(total_distance_km)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 15,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_top_late_routes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c1b252ed",
+                  "fields": [
+                    {
+                      "name": "route_id",
+                      "expression": "`route_id`"
+                    },
+                    {
+                      "name": "measure(late_deliveries)",
+                      "expression": "MEASURE(`late_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top 10 Routes by Late Deliveries"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#C85070"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "route_id",
+                  "scale": {
+                    "categorySize": {
+                      "number": 10,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(late_deliveries)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_route_on_time",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c1b252ed",
+                  "fields": [
+                    {
+                      "name": "route_id",
+                      "expression": "`route_id`"
+                    },
+                    {
+                      "name": "measure(on_time_percentage)",
+                      "expression": "MEASURE(`on_time_percentage`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Route-wise On-Time Delivery %"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#52A870"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "route_id",
+                  "scale": {
+                    "categorySize": {
+                      "number": 12,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(on_time_percentage)",
+                  "format": {
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "type": "number-percent"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_city_avg_delay",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c1b252ed",
+                  "fields": [
+                    {
+                      "name": "destination_city",
+                      "expression": "`destination_city`"
+                    },
+                    {
+                      "name": "measure(avg_delay_minutes)",
+                      "expression": "MEASURE(`avg_delay_minutes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Average Delay by Destination City (min per late delivery)"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#C89930"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "destination_city",
+                  "scale": {
+                    "categorySize": {
+                      "number": 12,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(avg_delay_minutes)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "exact"
+                    },
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_route_volume",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c1b252ed",
+                  "fields": [
+                    {
+                      "name": "route_id",
+                      "expression": "`route_id`"
+                    },
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Route Delivery Volume"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#2272B4"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "route_id",
+                  "scale": {
+                    "categorySize": {
+                      "number": 12,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(total_deliveries)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 5,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_driver_deliveries",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f97d47a8",
+                  "fields": [
+                    {
+                      "name": "driver_name",
+                      "expression": "`driver_name`"
+                    },
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Driver-wise Total Deliveries"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#2272B4"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "driver_name",
+                  "scale": {
+                    "categorySize": {
+                      "number": 15,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(total_deliveries)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_driver_on_time",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f97d47a8",
+                  "fields": [
+                    {
+                      "name": "driver_name",
+                      "expression": "`driver_name`"
+                    },
+                    {
+                      "name": "measure(on_time_percentage)",
+                      "expression": "MEASURE(`on_time_percentage`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Driver-wise On-Time %"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#52A870"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "driver_name",
+                  "scale": {
+                    "categorySize": {
+                      "number": 15,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(on_time_percentage)",
+                  "format": {
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "type": "number-percent"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 10,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_driver_avg_delay",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "f97d47a8",
+                  "fields": [
+                    {
+                      "name": "driver_name",
+                      "expression": "`driver_name`"
+                    },
+                    {
+                      "name": "measure(avg_delay_minutes)",
+                      "expression": "MEASURE(`avg_delay_minutes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Driver-wise Average Delay (min)"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#C89930"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "driver_name",
+                  "scale": {
+                    "categorySize": {
+                      "number": 15,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(avg_delay_minutes)",
+                  "format": {
+                    "abbreviation": "none",
+                    "decimalPlaces": {
+                      "places": 1,
+                      "type": "exact"
+                    },
+                    "type": "number-plain"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 10,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "text_insights",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "### Management Insights — Routes & Drivers\n",
+                    "\n",
+                    "- **R012 (88 late) and R019 (77 late) are the worst routes** — both run 2x the fleet average of ~44 late deliveries per route; audit these corridors first. R003 (25) and R024 (26) are the cleanest.\n",
+                    "- **Top performers**: Vijay Verma (89.5% on-time), Ramesh Singh (88.1%) and Kiran Yadav (85.9%) consistently beat the 74.8% fleet benchmark.\n",
+                    "- **Coaching priority**: Gopal Yadav (41.5% on-time, 125 deliveries) and Naveen More (52.4%, 110 deliveries) handle high volume with the weakest punctuality — pairing them with top performers or reassigning routes offers the biggest gain.\n",
+                    "- **Driver-to-hub spread is uneven**: Delhi and Mumbai drivers carry the largest loads; Bengaluru's roster is smaller and its on-time rates cluster lower (68–72%).\n",
+                    "- **Delay depth varies by driver**: Kiran Das (~187 min) and Sanjay Jadhav (~182 min) recover fastest when late; Ajay Jadhav (~269 min) and Ajay Reddy (~263 min) have the longest recovery times."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 21,
+            "width": 12,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "vehicle_fleet_performance",
+      "displayName": "Vehicle & Fleet Performance",
+      "layout": [
+        {
+          "widget": {
+            "name": "table_vehicle_details",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "vehicle_id",
+                      "expression": "`vehicle_id`"
+                    },
+                    {
+                      "name": "registration_number",
+                      "expression": "`registration_number`"
+                    },
+                    {
+                      "name": "vehicle_type",
+                      "expression": "`vehicle_type`"
+                    },
+                    {
+                      "name": "hub_name",
+                      "expression": "`hub_name`"
+                    },
+                    {
+                      "name": "capacity_kg",
+                      "expression": "`capacity_kg`"
+                    },
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    },
+                    {
+                      "name": "measure(delivered_deliveries)",
+                      "expression": "MEASURE(`delivered_deliveries`)"
+                    },
+                    {
+                      "name": "measure(on_time_deliveries)",
+                      "expression": "MEASURE(`on_time_deliveries`)"
+                    },
+                    {
+                      "name": "measure(late_deliveries)",
+                      "expression": "MEASURE(`late_deliveries`)"
+                    },
+                    {
+                      "name": "measure(failed_deliveries)",
+                      "expression": "MEASURE(`failed_deliveries`)"
+                    },
+                    {
+                      "name": "measure(breakdown_delays)",
+                      "expression": "MEASURE(`breakdown_delays`)"
+                    },
+                    {
+                      "name": "measure(avg_load_utilization_percentage)",
+                      "expression": "MEASURE(`avg_load_utilization_percentage`)"
+                    },
+                    {
+                      "name": "measure(on_time_percentage)",
+                      "expression": "MEASURE(`on_time_percentage`)"
+                    },
+                    {
+                      "name": "measure(avg_delay_minutes)",
+                      "expression": "MEASURE(`avg_delay_minutes`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Vehicle Performance Details"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "vehicle_id"
+                  },
+                  {
+                    "fieldName": "registration_number"
+                  },
+                  {
+                    "fieldName": "vehicle_type"
+                  },
+                  {
+                    "fieldName": "hub_name"
+                  },
+                  {
+                    "fieldName": "capacity_kg"
+                  },
+                  {
+                    "fieldName": "measure(total_deliveries)"
+                  },
+                  {
+                    "fieldName": "measure(delivered_deliveries)"
+                  },
+                  {
+                    "fieldName": "measure(on_time_deliveries)"
+                  },
+                  {
+                    "fieldName": "measure(late_deliveries)"
+                  },
+                  {
+                    "fieldName": "measure(failed_deliveries)"
+                  },
+                  {
+                    "fieldName": "measure(breakdown_delays)"
+                  },
+                  {
+                    "fieldName": "measure(avg_load_utilization_percentage)"
+                  },
+                  {
+                    "fieldName": "measure(on_time_percentage)"
+                  },
+                  {
+                    "fieldName": "measure(avg_delay_minutes)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_total_vehicles",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "measure(total_vehicles)",
+                      "expression": "MEASURE(`total_vehicles`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Vehicles"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_vehicles)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_total_deliveries",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Deliveries"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(total_deliveries)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_load_utilization",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "measure(avg_load_utilization_percentage)",
+                      "expression": "MEASURE(`avg_load_utilization_percentage`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Average Load Utilization %"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(avg_load_utilization_percentage)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi_breakdown_delays",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "measure(breakdown_delays)",
+                      "expression": "MEASURE(`breakdown_delays`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Breakdown Delays"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(breakdown_delays)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_vehicle_deliveries",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "vehicle_id",
+                      "expression": "`vehicle_id`"
+                    },
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Vehicle-wise Delivery Count"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#2272B4"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "vehicle_id",
+                  "scale": {
+                    "categorySize": {
+                      "number": 15,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(total_deliveries)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_vehicle_utilization",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "vehicle_id",
+                      "expression": "`vehicle_id`"
+                    },
+                    {
+                      "name": "measure(avg_load_utilization_percentage)",
+                      "expression": "MEASURE(`avg_load_utilization_percentage`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Vehicle-wise Load Utilization %"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#15AFDD"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "vehicle_id",
+                  "scale": {
+                    "categorySize": {
+                      "number": 15,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(avg_load_utilization_percentage)",
+                  "format": {
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "exact"
+                    },
+                    "type": "number-percent"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_vehicle_breakdowns",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "vehicle_id",
+                      "expression": "`vehicle_id`"
+                    },
+                    {
+                      "name": "measure(breakdown_delays)",
+                      "expression": "MEASURE(`breakdown_delays`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Vehicle Breakdown Delays"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#C85070"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "vehicle_id",
+                  "scale": {
+                    "categorySize": {
+                      "number": 15,
+                      "type": "number-of-categories"
+                    },
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(breakdown_delays)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_vehicle_type_perf",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "vehicle_type",
+                      "expression": "`vehicle_type`"
+                    },
+                    {
+                      "name": "measure(total_deliveries)",
+                      "expression": "MEASURE(`total_deliveries`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Vehicle Type Performance (Deliveries)"
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  "#2272B4"
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "vehicle_type",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(total_deliveries)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "text_insights",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "### Management Insights — Vehicle & Fleet\n",
+                    "\n",
+                    "- **Fleet of 32 vehicles; utilization is the standout finding**: average load utilization is only 42.1% — significant spare capacity. Trucks lead (~50%), vans sit near 39%, suggesting consolidation opportunities before adding vehicles.\n",
+                    "- **V017 (VAN, Mumbai) is the problem asset**: 47 breakdown delays — more than the next two vehicles combined — and only 42.1% on-time. Retire or overhaul it.\n",
+                    "- **V029 (VAN, Bengaluru)** is second-worst: 36 breakdowns and 57.5% on-time. Both vans account for ~26% of all breakdown delays.\n",
+                    "- **Bikes are punctual but capacity-capped**: V014 (90.9% on-time) shows bikes deliver reliability on small loads, but 25 kg capacity limits their role to light last-mile work.\n",
+                    "- **Two deliveries reference UNKNOWN vehicles/type** — close the registration data gap so utilization and maintenance tracking is complete."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 19,
+            "width": 12,
+            "height": 4
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "global_filters",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_dispatch_date",
+            "queries": [
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47ed01ab1b5826c0d4e359e14_dispatch_date",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "dispatch_date",
+                      "expression": "`dispatch_date`"
+                    },
+                    {
+                      "name": "dispatch_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff4d89f1ff39572f82c606aec68_dispatch_date",
+                "query": {
+                  "datasetName": "delivery_breakdown",
+                  "fields": [
+                    {
+                      "name": "dispatch_date",
+                      "expression": "`dispatch_date`"
+                    },
+                    {
+                      "name": "dispatch_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Dispatch Date",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "dispatch_date",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47ed01ab1b5826c0d4e359e14_dispatch_date"
+                  },
+                  {
+                    "fieldName": "dispatch_date",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff4d89f1ff39572f82c606aec68_dispatch_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_origin_hub",
+            "queries": [
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47ed01ab1b5826c0d4e359e14_origin_hub_name",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "origin_hub_name",
+                      "expression": "`origin_hub_name`"
+                    },
+                    {
+                      "name": "origin_hub_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47fa21a7b826ede07d92033f7_origin_hub_name",
+                "query": {
+                  "datasetName": "c1b252ed",
+                  "fields": [
+                    {
+                      "name": "origin_hub_name",
+                      "expression": "`origin_hub_name`"
+                    },
+                    {
+                      "name": "origin_hub_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff4d89f1ff39572f82c606aec68_origin_hub_name",
+                "query": {
+                  "datasetName": "delivery_breakdown",
+                  "fields": [
+                    {
+                      "name": "origin_hub_name",
+                      "expression": "`origin_hub_name`"
+                    },
+                    {
+                      "name": "origin_hub_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47e5516e495024b6e51302098_hub_name",
+                "query": {
+                  "datasetName": "f97d47a8",
+                  "fields": [
+                    {
+                      "name": "hub_name",
+                      "expression": "`hub_name`"
+                    },
+                    {
+                      "name": "hub_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47f461eb5870b316fd155a126_hub_name",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "hub_name",
+                      "expression": "`hub_name`"
+                    },
+                    {
+                      "name": "hub_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Origin Hub",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "origin_hub_name",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47ed01ab1b5826c0d4e359e14_origin_hub_name"
+                  },
+                  {
+                    "fieldName": "origin_hub_name",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47fa21a7b826ede07d92033f7_origin_hub_name"
+                  },
+                  {
+                    "fieldName": "origin_hub_name",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff4d89f1ff39572f82c606aec68_origin_hub_name"
+                  },
+                  {
+                    "fieldName": "hub_name",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47e5516e495024b6e51302098_hub_name"
+                  },
+                  {
+                    "fieldName": "hub_name",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47f461eb5870b316fd155a126_hub_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_route_type",
+            "queries": [
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47ed01ab1b5826c0d4e359e14_route_type",
+                "query": {
+                  "datasetName": "d1723ac3",
+                  "fields": [
+                    {
+                      "name": "route_type",
+                      "expression": "`route_type`"
+                    },
+                    {
+                      "name": "route_type_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47fa21a7b826ede07d92033f7_route_type",
+                "query": {
+                  "datasetName": "c1b252ed",
+                  "fields": [
+                    {
+                      "name": "route_type",
+                      "expression": "`route_type`"
+                    },
+                    {
+                      "name": "route_type_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff4d89f1ff39572f82c606aec68_route_type",
+                "query": {
+                  "datasetName": "delivery_breakdown",
+                  "fields": [
+                    {
+                      "name": "route_type",
+                      "expression": "`route_type`"
+                    },
+                    {
+                      "name": "route_type_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Route Type",
+                  "fields": []
+                }
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "route_type",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47ed01ab1b5826c0d4e359e14_route_type"
+                  },
+                  {
+                    "fieldName": "route_type",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47fa21a7b826ede07d92033f7_route_type"
+                  },
+                  {
+                    "fieldName": "route_type",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff4d89f1ff39572f82c606aec68_route_type"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_destination_city",
+            "queries": [
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47fa21a7b826ede07d92033f7_destination_city",
+                "query": {
+                  "datasetName": "c1b252ed",
+                  "fields": [
+                    {
+                      "name": "destination_city",
+                      "expression": "`destination_city`"
+                    },
+                    {
+                      "name": "destination_city_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Destination City"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "destination_city",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47fa21a7b826ede07d92033f7_destination_city"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_vehicle_type",
+            "queries": [
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47f461eb5870b316fd155a126_vehicle_type",
+                "query": {
+                  "datasetName": "d5e442cc",
+                  "fields": [
+                    {
+                      "name": "vehicle_type",
+                      "expression": "`vehicle_type`"
+                    },
+                    {
+                      "name": "vehicle_type_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Vehicle Type"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "vehicle_type",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47f461eb5870b316fd155a126_vehicle_type"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_driver_name",
+            "queries": [
+              {
+                "name": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47e5516e495024b6e51302098_driver_name",
+                "query": {
+                  "datasetName": "f97d47a8",
+                  "fields": [
+                    {
+                      "name": "driver_name",
+                      "expression": "`driver_name`"
+                    },
+                    {
+                      "name": "driver_name_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Driver Name"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "driver_name",
+                    "queryName": "dashboards/01f1eff1f2891f75bee84c34a02f834f/datasets/01f1eff47e5516e495024b6e51302098_driver_name"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#EBEBEB",
+        "dark": "#08141A"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FCFCFD",
+        "dark": "#1F272D"
+      },
+      "widgetBorderColor": {
+        "light": "#FCFCFD",
+        "dark": "#1F272D"
+      },
+      "selectionColor": {
+        "light": "#2272B4",
+        "dark": "#2272B4"
+      },
+      "visualizationColors": [
+        "#2272B4",
+        "#52A870",
+        "#C89930",
+        "#C85070",
+        "#15AFDD",
+        "#2375A8",
+        "#8E6FC0",
+        "#5AB4AB"
+      ],
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED",
+      "widgetCornerRadius": 8,
+      "widgetShadow": 10,
+      "fontSettings": {
+        "base": {
+          "fontFamily": "Inter"
+        }
+      },
+      "visualizationColorMappings": [
+        {
+          "value": "On Time",
+          "color": "#52A870"
+        },
+        {
+          "value": "Late",
+          "color": "#C85070"
+        },
+        {
+          "value": "Failed",
+          "color": "#A63232"
+        },
+        {
+          "value": "Delivered",
+          "color": "#2272B4"
+        },
+        {
+          "value": "In Transit",
+          "color": "#15AFDD"
+        },
+        {
+          "value": "Traffic",
+          "color": "#C89930"
+        },
+        {
+          "value": "Weather",
+          "color": "#D9A441"
+        },
+        {
+          "value": "Vehicle Breakdown",
+          "color": "#B5812B"
+        },
+        {
+          "value": "Customer",
+          "color": "#E0B25B"
+        },
+        {
+          "value": "Address",
+          "color": "#C89B6C"
+        }
+      ]
+    },
+    "applyModeEnabled": false
+  }
+}
